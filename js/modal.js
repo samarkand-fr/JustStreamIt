@@ -1,5 +1,5 @@
 /**
- * modal.js – MOVIE DETAILS MODAL
+ * – MOVIE DETAILS MODAL
  * 
  * This module manages the movie details overlay. 
  * It handles fetching detailed metadata for a specific movie, 
@@ -12,20 +12,6 @@
 /* ============================================================
    MODAL CORE LOGIC
    ============================================================ */
-
-/**
- * Safely formats a value for display in the UI. 
- * Handles missing values and arrays (joins them with commas).
- * 
- * @param {string|Array|null} val - The raw value from the API.
- * @param {string} [fallback='N/A'] - The string to return if val is null or empty.
- * @returns {string} The display-ready string.
- */
-function safe(val, fallback = 'N/A') {
-    if (!val) return fallback;
-    if (Array.isArray(val)) return val.length ? val.join(', ') : fallback;
-    return val;
-}
 
 /**
  * Opens the movie detail modal for a specific movie ID.

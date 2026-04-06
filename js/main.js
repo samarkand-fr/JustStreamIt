@@ -1,5 +1,5 @@
 /**
- * main.js – JUSTSTREAMIT APPLICATION ORCHESTRATOR
+ * – JUSTSTREAMIT APPLICATION ORCHESTRATOR
  * 
  * This module coordinates the high-level application flow:
  * - Application initialization and DOM loading.
@@ -187,53 +187,6 @@ async function handleGenreSelection(genre) {
     HELPERS & DOM UPDATES
    ============================================================ */
 
-const checkmarkSVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="4" fill="#00B900"/><path d="M10 15.172l-3.536-3.536 1.414-1.414L10 12.344l7.071-7.071 1.414 1.414L10 15.172z" fill="#ffffff"/></svg>`;
-
-/**
- * Standardized sorting function used across the app (Hero and Grids).
- * Sorts by Score Descending, then Votes Descending.
- */
-function sortMovies(movies) {
-    return [...movies].sort((a, b) => {
-        const scoreA = parseFloat(a.imdb_score);
-        const scoreB = parseFloat(b.imdb_score);
-        if (scoreB !== scoreA) return scoreB - scoreA;
-        return (b.votes || 0) - (a.votes || 0);
-    });
-}
-
-/**
- * Updates the Hero section DOM elements with movie data.
- * @param {Object} movie - Full movie details object.
- */
-function updateHeroDOM(movie) {
-    const heroImg = document.getElementById('best-movie-img');
-    if (heroImg) {
-        heroImg.src = movie.image_url;
-        // Global placeholder fallback if the backend image is missing or broken
-        heroImg.onerror = () => { heroImg.src = 'assets/img/placeholder.png'; };
-    }
-    const titleEl = document.getElementById('best-movie-title');
-    const summaryEl = document.getElementById('best-movie-summary');
-    const detailsBtn = document.getElementById('best-movie-details');
-    
-    if (titleEl) titleEl.textContent = movie.title;
-    if (summaryEl) summaryEl.textContent = movie.long_description || movie.description;
-    if (detailsBtn) detailsBtn.onclick = () => openModal(movie.id);
-}
-
-/**
- * Prepares the custom genre grid into a loading state.
- */
-function prepareCustomGridForLoading() {
-    const grid = document.getElementById('custom-grid');
-    const placeholder = document.getElementById('custom-placeholder');
-    if (placeholder) placeholder.style.display = 'none';
-    if (grid) {
-        grid.classList.remove('hidden-element');
-        grid.innerHTML = '<p class="loader-text" style="text-align:center; padding:20px; font-family:Oswald; color:var(--brand-dark);">Chargement...</p>';
-    }
-}
 
 /**
  * Attaches listeners for global UI interactions (modals, scaling).

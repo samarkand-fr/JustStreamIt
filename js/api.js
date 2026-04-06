@@ -1,5 +1,5 @@
 /**
- * api.js – OCMOVIES API SERVICE
+ * – OCMOVIES API SERVICE
  * 
  * Centralized logic for interacting with the OCMovies REST API.
  * Handles pagination automatically to meet the requirements of 

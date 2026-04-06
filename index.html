@@ -138,7 +138,8 @@
         </section>
     </template>
 
-    <!-- JAVASCRIPT LOADING ORDER: Logic follows a dependency chain (Config -> UI/API -> Modal -> Main) -->
+    <!-- JAVASCRIPT LOADING ORDER: Logic follows a dependency chain ((Utils -> Config -> UI/API -> Modal -> Main) -->
+    <script src="js/utils.js"></script>
     <script src="js/config.js"></script>
     <script src="js/api.js"></script>
     <script src="js/ui.js"></script>

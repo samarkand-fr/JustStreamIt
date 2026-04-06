@@ -1,5 +1,5 @@
 /**
- * ui.js – USER INTERFACE RENDERER
+ * – USER INTERFACE RENDERER
  * 
  * This module is responsible for the visual representation of movie data.
  * It handles the creation of movie cards, grid rendering, responsive layout 
@@ -76,7 +76,7 @@ function createMovieCard(movie) {
     // Safety fallback: if the backend image URL is broken, display a local placeholder
     img.onerror = () => { img.src = 'assets/img/placeholder.png'; };
 
-    // FIX: Inject the actual film title into the hover overlay band
+    // Inject the actual film title into the hover overlay band
     const titleEl = card.querySelector('.card-title');
     if (titleEl) titleEl.textContent = movie.title;
 
